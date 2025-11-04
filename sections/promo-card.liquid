@@ -1,0 +1,90 @@
+{%- style -%}
+  .promo-card { position: relative; overflow: hidden; border-radius: {{ section.settings.radius }}px; }
+  .promo-card__media { position: relative; height: {{ section.settings.height_mobile }}px; }
+  .promo-card__media img, .promo-card__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .promo-card__overlay { position: absolute; inset: 0; background: {{ section.settings.overlay_color }}; opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; }
+  .promo-card__content { position: absolute; inset: 0; display: grid; place-items: {{ section.settings.vertical_align }} {{ section.settings.horizontal_align }}; padding: 2rem; text-align: {{ section.settings.text_align }}; }
+  .promo-card__inner { color: #fff; max-width: 48rem; }
+  .promo-card__eyebrow { display: inline-block; background: rgba(74, 221, 128, .85); color: #0b0b0b; padding: .3rem .8rem; border-radius: .4rem; font-weight: 700; margin-bottom: .8rem; }
+  .promo-card__title { margin: 0 0 1.2rem; font-weight: 800; font-size: 2.6rem; line-height: 1.2; }
+  .promo-card__button { margin-top: 1rem; display: inline-flex; align-items: center; gap: .6rem; padding: .9rem 1.6rem; border-radius: 999px; background: #ffffff; color: #0b0b0b; text-decoration: none; font-weight: 700; }
+
+  @media (min-width: 750px) {
+    .promo-card__media { height: {{ section.settings.height_desktop }}px; }
+    .promo-card__title { font-size: 3.2rem; }
+  }
+{%- endstyle -%}
+
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="promo-card">
+      <div class="promo-card__media">
+        {%- if section.settings.video != blank -%}
+          {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', poster: section.settings.image | image_url }}
+        {%- elsif section.settings.video_url != blank -%}
+          <video src="{{ section.settings.video_url }}" autoplay loop muted playsinline preload="metadata" poster="{% if section.settings.image %}{{ section.settings.image | image_url }}{% endif %}"></video>
+        {%- elsif section.settings.image != blank -%}
+          <img
+            srcset="{{ section.settings.image | image_url: width: 700 }} 700w, {{ section.settings.image | image_url: width: 1200 }} 1200w, {{ section.settings.image | image_url: width: 1600 }} 1600w"
+            src="{{ section.settings.image | image_url: width: 1200 }}"
+            alt="{{ section.settings.image.alt | escape }}"
+            width="{{ section.settings.image.width }}"
+            height="{{ section.settings.image.height }}"
+            loading="lazy"
+          >
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+        <div class="promo-card__overlay"></div>
+        <div class="promo-card__content">
+          <div class="promo-card__inner">
+            {%- if section.settings.eyebrow != blank -%}
+              <span class="promo-card__eyebrow">{{ section.settings.eyebrow }}</span>
+            {%- endif -%}
+            {%- if section.settings.title != blank -%}
+              <h2 class="promo-card__title">{{ section.settings.title }}</h2>
+            {%- endif -%}
+            {%- if section.settings.subtitle != blank -%}
+              <div class="rte" style="margin-top:.4rem; opacity:.95;">{{ section.settings.subtitle }}</div>
+            {%- endif -%}
+            {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+              <a class="promo-card__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Card promocional",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" },
+    { "type": "image_picker", "id": "image", "label": "Imagem de fundo (poster/backup)" },
+    { "type": "video", "id": "video", "label": "Vídeo (upload)" },
+    { "type": "url", "id": "video_url", "label": "Vídeo externo (MP4)" },
+    { "type": "inline_richtext", "id": "eyebrow", "label": "Etiqueta (opcional)", "default": "Kits Promocionais" },
+    { "type": "inline_richtext", "id": "title", "label": "Título", "default": "Combos Campeões de Venda Next" },
+    { "type": "richtext", "id": "subtitle", "label": "Subtítulo (opcional)" },
+    { "type": "text", "id": "button_label", "label": "Texto do botão", "default": "Ver tudo" },
+    { "type": "url", "id": "button_link", "label": "Link do botão" },
+    { "type": "select", "id": "horizontal_align", "label": "Alinhamento horizontal", "options": [ {"value":"start","label":"Esquerda"}, {"value":"center","label":"Centro"}, {"value":"end","label":"Direita"} ], "default": "start" },
+    { "type": "select", "id": "vertical_align", "label": "Alinhamento vertical", "options": [ {"value":"start","label":"Topo"}, {"value":"center","label":"Centro"}, {"value":"end","label":"Base"} ], "default": "end" },
+    { "type": "select", "id": "text_align", "label": "Alinhamento do texto", "options": [ {"value":"left","label":"Esquerda"}, {"value":"center","label":"Centro"}, {"value":"right","label":"Direita"} ], "default": "left" },
+    { "type": "range", "id": "height_mobile", "min": 220, "max": 420, "step": 10, "unit": "px", "label": "Altura no mobile", "default": 300 },
+    { "type": "range", "id": "height_desktop", "min": 260, "max": 520, "step": 10, "unit": "px", "label": "Altura no desktop", "default": 380 },
+    { "type": "range", "id": "radius", "min": 0, "max": 24, "step": 2, "unit": "px", "label": "Raio das bordas", "default": 12 },
+    { "type": "color", "id": "overlay_color", "label": "Cor do overlay", "default": "#000000" },
+    { "type": "range", "id": "overlay_opacity", "min": 0, "max": 90, "step": 5, "unit": "%", "label": "Opacidade do overlay", "default": 50 }
+  ],
+  "presets": [
+    { "name": "Card promocional" }
+  ]
+}
+{% endschema %}
+
+

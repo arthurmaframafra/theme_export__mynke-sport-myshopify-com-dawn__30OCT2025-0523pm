@@ -1,0 +1,143 @@
+{%- style -%}
+  .benefits { 
+    background: {{ section.settings.background_color }}; 
+    margin-bottom: 2rem;
+  }
+  @media (min-width: 750px) {
+    .benefits {
+      margin-bottom: 3rem;
+    }
+  }
+  .benefits__wrap { border: 1px solid rgba(var(--color-foreground), .15); }
+  .benefits__grid { display: grid; grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr); }
+  .benefits__item { padding: 2.4rem 1.6rem; text-align: center; }
+  .benefits__item + .benefits__item { border-left: 1px solid rgba(var(--color-foreground), .15); }
+  .benefits__icon { display: inline-flex; margin-bottom: .8rem; }
+  .benefits__title { font-weight: 700; font-size: 2.2rem; margin: 0 0 .3rem; }
+  .benefits__subtitle { margin: 0; color: rgba(var(--color-foreground), .7); }
+
+  @media (min-width: 990px) {
+    .benefits__grid { grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr); }
+  }
+  @media (max-width: 989px) {
+    .benefits__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 749px) {
+    .benefits__grid { 
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+    }
+    .benefits__item:first-child {
+      grid-column: 1 / -1;
+      border-bottom: 2px solid rgba(var(--color-foreground), .25);
+      border-right: 0;
+    }
+    .benefits__item { 
+      border-left: 0;
+      border-top: 0;
+    }
+    .benefits__item:nth-child(2) {
+      border-right: 2px solid rgba(var(--color-foreground), .25);
+    }
+    .benefits__item:nth-child(3) {
+      border-left: 0;
+    }
+  }
+{%- endstyle -%}
+
+<section class="benefits color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="benefits__wrap">
+      {%- if section.blocks.size > 0 -%}
+        <div class="benefits__grid">
+          {%- for block in section.blocks -%}
+            <div class="benefits__item" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != 'none' -%}
+                <span class="benefits__icon">
+                  {{- block.settings.icon | append: '.svg' | prepend: 'icon-' | inline_asset_content -}}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <p class="benefits__title">{{ block.settings.title }}</p>
+              {%- endif -%}
+              {%- if block.settings.subtitle != blank -%}
+                <p class="benefits__subtitle">{{ block.settings.subtitle }}</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Barra de benefícios",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Colunas (desktop)",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Fundo da seção",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Benefício",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ícone",
+          "options": [
+            { "value": "none", "label": "Nenhum" },
+            { "value": "truck", "label": "Caminhão (Envio)" },
+            { "value": "check-mark", "label": "Check" },
+            { "value": "return", "label": "Troca/Devolução" },
+            { "value": "star", "label": "Estrela" },
+            { "value": "price-tag", "label": "Etiqueta" }
+          ],
+          "default": "truck"
+        },
+        { "type": "inline_richtext", "id": "title", "label": "Título", "default": "Envio de SP para todo Brasil" },
+        { "type": "inline_richtext", "id": "subtitle", "label": "Subtítulo", "default": "Entrega Grátis acima de R$499" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Barra de benefícios",
+      "blocks": [
+        { "type": "item" },
+        { "type": "item" },
+        { "type": "item" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+
