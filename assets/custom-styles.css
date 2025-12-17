@@ -1,0 +1,50 @@
+/* BLACK NOVEMBER em vermelho */
+a.nav-list-link[href*="sale"] {
+  color: #ff0000 !important;
+  font-weight: bold;
+}
+
+.js-offer-label {
+  background-color: #28a745 !important;
+  color: #ffffff !important;
+  padding: 2px 6px !important;
+  border-radius: 3px !important;
+  font-weight: 600 !important;
+  font-size: 9px !important;
+}
+
+/* Nome dos produtos em negrito */
+.js-item-name,
+.item-name {
+  font-weight: bold !important;
+}
+
+/* Preço com PIX em verde */
+.js-payment-discount-price-product-container,
+.payment-discount-price-product-container {
+  color: #28a745 !important;
+}
+
+/* Se quiser tudo verde */
+.js-payment-discount-price-product-container * {
+  color: #28a745 !important;
+}
+
+/* Remove logo Nuvemshop */
+#svg_brand {
+  display: none !important;
+}
+
+.js-search-input::placeholder {
+  text-transform: uppercase;
+}
+
+/* Link do Instagram em preto */
+.instafeed-link.instafeed-title,
+.instafeed-link.instafeed-title * {
+  color: #000000 !important;
+}
+
+.instafeed-link.instafeed-title svg {
+  fill: #000000 !important;
+}
